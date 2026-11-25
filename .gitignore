@@ -1,0 +1,12 @@
+node_modules/
+.cohesivity
+.cohesivity.*
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+public/**/*.gz
+coverage/
+exports/
+backups/
