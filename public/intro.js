@@ -61,7 +61,7 @@ function panelTexture(label,value,hero=false){
  if(hero){
   x.fillStyle='#29170f';x.font='30px "CS Foster"' ;
   x.fillStyle='#fff8f1';x.font='bold 76px Montserrat';x.fillText('₹50,000 prize pool',512,157);
-  if(mobile){x.fillStyle='#29170f';x.font='bold 36px Montserrat';x.fillText('Wednesday, 2 December 2026',512,216);x.font='34px Montserrat';x.fillText('3–7 pm IST · 4 hours',512,258);x.fillText('Solo or teams of up to 3',512,300);x.font='600 30px Montserrat';x.font='600 28px Montserrat';x.fillText("CEO’s Speakeasy",512,336);x.font='24px Montserrat';x.fillText('CDS Town Hall Arena',512,369);}
+  if(mobile){x.fillStyle='#29170f';x.font='bold 36px Montserrat';x.fillText('Wednesday, 2 December 2026',512,216);x.font='34px Montserrat';x.fillText('3–7 pm IST · 4 hours',512,258);x.fillText('Solo or teams of up to 3',512,300);x.font='600 30px Montserrat';x.fillText("CEO’s Speakeasy (CDS Town Hall Arena)",512,342);}
   for(let [px,py,pw,ph,rank,amount] of [[58,429,282,265,'2ND','₹15,000'],[356,365,312,329,'1ST','₹25,000'],[684,469,282,225,'3RD','₹10,000']]){
    if(!mobile){py-=135;ph+=135;}
    const gradient=x.createLinearGradient(px,py,px+pw,py+ph);gradient.addColorStop(0,rank==='1ST'?'#69391f':'#40271c');gradient.addColorStop(1,'#15100d');x.fillStyle=gradient;x.beginPath();x.roundRect(px,py,pw,ph,20);x.fill();x.strokeStyle='#ffb488';x.stroke();
@@ -81,7 +81,7 @@ function panelTexture(label,value,hero=false){
    x.fillStyle='#111';x.font='700 29px Montserrat';x.fillText('DECEMBER 2026',496,194);
    x.font='800 150px Montserrat';x.fillText('2',496,371);x.font='700 24px Montserrat';x.fillText('WEDNESDAY',496,418);
    x.fillStyle='#ffddc8';x.beginPath();x.moveTo(626,459);x.lineTo(670,415);x.lineTo(670,459);x.closePath();x.fill();x.stroke();
-   x.font='600 30px Montserrat';x.fillStyle='#111';x.fillText('Wednesday, 2 December',512,553);x.font='600 27px Montserrat';x.font='600 24px Montserrat';x.fillText("CEO’s Speakeasy (CDS Town Hall Arena)",512,598);
+   x.font='600 30px Montserrat';x.fillStyle='#111';x.fillText('Wednesday, 2 December',512,553);x.font='600 27px Montserrat';x.fillText("CEO’s Speakeasy (CDS Town Hall Arena)",512,598);
   }else if(label==='Team size'){
    function person(cx,cy,scale){x.save();x.translate(cx,cy);x.scale(scale,scale);x.lineWidth=6;
     x.beginPath();x.moveTo(-32,-42);x.bezierCurveTo(-46,-100,46,-100,32,-42);x.bezierCurveTo(23,-5,-23,-5,-32,-42);x.closePath();x.stroke();
