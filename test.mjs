@@ -16,7 +16,7 @@ test('failed registrations log only bounded contact details and failure metadata
   assert.equal(response.status,400);assert.equal(warnings.length,1);assert.equal(warnings[0].name,'Audit Student');assert.equal(warnings[0].email,'audit@example.org');assert.equal(warnings[0].reason,'invalid_submission');
   const failed=await fetch(url+'/api/register',{method:'POST',headers:{Origin:'http://localhost:4187','Content-Type':'application/json'},body:JSON.stringify(good)});
   assert.equal(failed.status,503);assert.equal(warnings[1].reason,'storage_or_server_unavailable');
-  for(const entry of warnings){assert.deepEqual(Object.keys(entry).sort(),['email','event','name','reason','status','timestamp']);assert.ok(!Number.isNaN(Date.parse(entry.timestamp)))}
+  for(const entry of warnings){assert.deepEqual(Object.keys(entry).sort(),['email','event','hackathon','name','reason','source','status','timestamp']);assert.equal(entry.hackathon,'hackathon-2');assert.equal(entry.source,'whatsapp');assert.ok(!Number.isNaN(Date.parse(entry.timestamp)))}
  }finally{console.warn=previous;await new Promise(r=>server.close(r))}
 });
 

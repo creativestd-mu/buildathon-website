@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test test.mjs",
+    "test": "node --test test.mjs events.test.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node --env-file=.env server.mjs"
   },

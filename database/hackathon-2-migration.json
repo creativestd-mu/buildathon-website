@@ -1,0 +1,9 @@
+{
+  "statements": [
+    {"query":"CREATE TABLE IF NOT EXISTS event_registrations (id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY, legacy_id BIGINT UNIQUE, event_id TEXT NOT NULL CHECK (event_id IN ('hackathon-1','hackathon-2')), email TEXT NOT NULL, data JSONB NOT NULL, source TEXT NOT NULL DEFAULT 'unknown', attribution JSONB NOT NULL DEFAULT '{}'::jsonb, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), UNIQUE(event_id,email))"},
+    {"query":"CREATE OR REPLACE FUNCTION mirror_legacy_registration() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO event_registrations (legacy_id,event_id,email,data,source,created_at) VALUES (NEW.id,CASE WHEN NEW.created_at >= TIMESTAMPTZ '2026-11-28 16:14:00+05:30' THEN 'hackathon-2' ELSE 'hackathon-1' END,NEW.email,NEW.data,CASE WHEN NEW.created_at >= TIMESTAMPTZ '2026-11-28 16:14:00+05:30' THEN 'whatsapp' ELSE 'unknown' END,NEW.created_at) ON CONFLICT DO NOTHING; RETURN NEW; END $$"},
+    {"query":"CREATE OR REPLACE TRIGGER mirror_legacy_registration_insert AFTER INSERT ON registrations FOR EACH ROW EXECUTE FUNCTION mirror_legacy_registration()"},
+    {"query":"INSERT INTO event_registrations (legacy_id,event_id,email,data,source,created_at) SELECT id,CASE WHEN created_at >= TIMESTAMPTZ '2026-11-28 16:14:00+05:30' THEN 'hackathon-2' ELSE 'hackathon-1' END,email,data,CASE WHEN created_at >= TIMESTAMPTZ '2026-11-28 16:14:00+05:30' THEN 'whatsapp' ELSE 'unknown' END,created_at FROM registrations ON CONFLICT DO NOTHING"},
+    {"query":"CREATE INDEX IF NOT EXISTS event_registrations_event_created ON event_registrations (event_id,created_at DESC)"}
+  ]
+}

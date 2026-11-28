@@ -22,7 +22,7 @@ Open http://localhost:4187. The public UI runs without credentials. Registration
 1. Copy `.env.example` to `.env`.
 2. Set `COH_TENANT_ID` and `COH_APPLICATION_KEY` for a development Cohesivity tenant.
 3. Generate `AUTH_SECRET` with `node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"` and save it in `.env`.
-4. Apply `database/schema.sql` to that tenant's Postgres database.
+4. Apply `database/schema.sql`, then send `database/hackathon-2-migration.json` as an atomic Postgres batch to create the event-scoped table.
 5. Configure Google authentication for that tenant with the callback `${PUBLIC_ORIGIN}/auth/done`.
 6. Run `npm run dev` to load `.env` and start the server.
 
@@ -63,7 +63,21 @@ For a Node hosting deployment, install with `npm ci`, build with `npm run build`
 
 Approved admin accounts are listed in `server.mjs`: `sudeep.purwar@mastersunion.org` and `dhananjay.jain@mastersunion.org`. Google sign-in, provider verification, and a signed one-hour HttpOnly session are required. The dashboard and export API enforce authorization on the server.
 
-Registration emails are unique. Repeating an email does not overwrite the original submission. GitHub is optional and accepts blank or NA.
+Registration emails are unique within each hackathon. The same student can join both events. Repeating an email within an event does not overwrite the original submission. GitHub is optional and accepts blank or NA.
+
+## Hackathons and acquisition sources
+
+`events.mjs` defines the dated admin labels and active event. Public registrations always go to the server-selected active event, not a client-supplied event ID. Admin lists and Excel downloads filter by event.
+
+`event_registrations` owns current event records. The original `registrations` table is retained as a legacy archive. The atomic migration copies its rows without changing their data or timestamps and mirrors late legacy inserts during deployment. Entries before 28 November 2026, 4:14 PM IST belong to Hackathon 1 (18 November); entries at or after the cutoff belong to Hackathon 2 (2 December). Historical Hackathon 1 sources remain unknown. Pre-tracking Hackathon 2 entries are classified as WhatsApp under the launch assumption.
+
+Source links for Hackathon 2:
+
+- WhatsApp: https://buildathon.cohesivity.app/
+- Billboard: https://buildathon.cohesivity.app/?utm_source=billboard&utm_medium=qr&utm_campaign=hackathon-2
+- Email: https://buildathon.cohesivity.app/?utm_source=email&utm_medium=email&utm_campaign=hackathon-2
+
+The latest explicit UTM parameters are retained within the browser tab for this event. Untagged visits with no stored campaign default to WhatsApp. Unknown explicit UTM values are labelled Other UTM. Sources describe link attribution, not verified delivery channels. Source counts measure registrations, including test entries, rather than anonymous visits. Raw UTM fields are bounded and included in admin Excel exports.
 
 Failed parsed submissions are recorded in private hosting logs as `registration_failed` events containing bounded name/email, timestamp, HTTP status, and a categorized reason. They do not include phone, pitch, or teammates. Browser-side validation failures and requests that never reach the app are not logged. Host retention applies.
 

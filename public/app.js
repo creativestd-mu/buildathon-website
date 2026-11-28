@@ -119,12 +119,12 @@ form.addEventListener('submit',async event=>{
  try{
   const response=await fetch('/api/register',{
    method:'POST',headers:{'Content-Type':'application/json'},
-   body:JSON.stringify(Object.fromEntries(new FormData(form)))
+   body:JSON.stringify({...Object.fromEntries(new FormData(form)),attribution:window.buildathonAttribution||{}})
   });
   const result=await response.json();
   if(!response.ok||result.ok!==true)throw new Error(result.error||'Unable to register.');
   registerButton.textContent='Registered ✓';
-  showFeedback('success','You’re registered.','Wednesday, 18 November · 3–7 PM IST');
+  showFeedback('success','You’re registered.','Wednesday, 2 December · 3–7 PM IST');
   completion();
  }catch{
   registerButton.disabled=false;
