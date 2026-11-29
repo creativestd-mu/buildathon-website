@@ -3,3 +3,5 @@
 .export-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}.export-actions .admin-button{margin:0;cursor:pointer;font:600 14px Montserrat,sans-serif}.export-actions span{font-size:12px;color:var(--muted)}.export-actions button:disabled{opacity:.6;cursor:wait}@media(max-width:600px){.export-actions{align-items:flex-start;flex-direction:column;gap:14px}}
 
 .event-filter{display:block;max-width:620px;margin-bottom:24px;font-size:13px}.event-filter select{display:block;width:100%;margin-top:10px;padding:16px;border:1px solid #000;background:#fffaf5;font:600 16px Montserrat,sans-serif}.source-summary{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}.source-summary>div{background:#fffaf5;border:1px solid var(--line);padding:16px;flex:1;min-width:135px}.source-summary b{display:block;font-size:24px;margin-bottom:8px}.source-summary span{font-size:12px}
+
+.campaign-link{margin:0 0 24px;font-size:14px}.email-flag{color:#a32c00!important;font-weight:600}
